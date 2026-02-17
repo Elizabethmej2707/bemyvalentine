@@ -1,0 +1,208 @@
+/* =============================================
+   1. RESET & BASE
+============================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+h1 {
+  font-family: "Nixie One", system-ui;
+  font-weight: 400;
+  font-style: normal;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(135deg, #ff1b6b 0%, #45caff 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+
+/* =============================================
+   2. TARJETA PRINCIPAL
+============================================= */
+.container {
+    text-align: center;
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    max-width: 500px;
+    width: 90%;
+    position: relative;
+}
+
+
+/* =============================================
+   3. TÍTULO
+============================================= */
+h1 {
+    color: #8C57F7;
+    font-size: 2.5em;
+    margin-bottom: 10px;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+
+/* =============================================
+   4. GIF
+============================================= */
+.gif-container {
+    margin: 20px 0;
+    min-height: 220px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.gif-container img {
+    max-width: 100%;
+    max-height: 220px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+
+/* =============================================
+   5. BOTONES
+============================================= */
+.button-container {
+    position: relative;
+    width: 100%;
+    height: 70px;
+    margin-top: 20px;
+}
+
+button {
+    padding: 15px 40px;
+    font-size: 1.1em;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: bold;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Botón YES - fijo a la izquierda */
+#yesBtn {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    color: white;
+    position: absolute;
+    top: 50%;
+    left: 25%;
+    transform: translate(-50%, -50%);
+    transition: box-shadow 0.3s ease;
+    z-index: 2;
+    font-family: "Nixie One", system-ui;
+    font-weight: 400;
+    font-style: normal;
+}
+
+#yesBtn:hover {
+    box-shadow: 0 8px 25px rgba(245, 87, 108, 0.5);
+}
+
+/* Botón NO - escapa por toda la pantalla */
+#noBtn {
+    background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+    color: #888;
+    position: fixed;
+    transition: top 0.08s ease, left 0.08s ease;
+    z-index: 999;
+    font-family: "Nixie One", system-ui;
+    font-weight: 400;
+    font-style: normal;
+}
+
+
+/* =============================================
+   6. SECCIÓN DE CELEBRACIÓN
+============================================= */
+.celebration {
+    display: none;
+    text-align: center;
+}
+
+.celebration.visible {
+    display: block;
+    animation: popIn 0.5s ease forwards;
+}
+
+.celebration h2 {
+    color: #e91e63;
+    font-size: 2em;
+    margin-top: 15px;
+    animation: bounce 1s ease-in-out infinite;
+}
+
+.message {
+    color: #777;
+    font-size: 1.05em;
+    margin-top: 12px;
+    line-height: 1.7;
+    font-family: "Nixie One", system-ui;
+    font-weight: 400;
+    font-style: normal;
+}
+
+
+/* =============================================
+   7. CORAZONES (overlay)
+============================================= */
+.hearts-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 1000;
+}
+
+.heart {
+    position: absolute;
+    top: -10%;
+    animation: fall linear forwards;
+    opacity: 1;
+}
+
+
+/* =============================================
+   8. ANIMACIONES
+============================================= */
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50%       { transform: scale(1.05); }
+}
+
+@keyframes fall {
+    0%   { top: -10%; opacity: 1; }
+    100% { top: 110%; opacity: 0; }
+}
+
+@keyframes popIn {
+    0%   { transform: scale(0); opacity: 0; }
+    70%  { transform: scale(1.1); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-15px); }
+}
+
+
+/* =============================================
+   9. RESPONSIVE - MÓVIL
+============================================= */
+@media (max-width: 480px) {
+    h1     { font-size: 1.8em; }
+    button { padding: 12px 28px; font-size: 1em; }
+}
